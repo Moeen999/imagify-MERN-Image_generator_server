@@ -3,6 +3,7 @@ import cors from "cors";
 import "dotenv/config";
 import connectDB from "./config/db.js";
 import userRouter from "./routes/userRoutes.js";
+import imageRouter from "./routes/imageRoutes.js";
 const PORT = process.env.PORT;
 const app = express();
 
@@ -12,6 +13,8 @@ await connectDB();
 
 //! Routes
 app.use("/api/user", userRouter);
+app.use("/api/image", imageRouter);
+
 app.get("/", (req, res) => {
   res.send("Server is running");
 });

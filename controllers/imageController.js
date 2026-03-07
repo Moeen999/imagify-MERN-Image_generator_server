@@ -4,7 +4,8 @@ import axios from "axios";
 
 export const generateImage = async (req, res) => {
   try {
-    const { userId, prompt } = req.body;
+    const { prompt } = req.body;
+    const userId = req.userId;
     const user = await userModel.findById(userId);
     if (!user || !prompt) {
       return res.json({ success: false, message: "Please enter a prompt." });
