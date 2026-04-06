@@ -56,7 +56,10 @@ const verifyPayment = async (req, res) => {
       const newCredits = userData.credits + plan.credits;
       await userModel.findByIdAndUpdate(userId, { credits: newCredits });
 
-      res.json({ success: true, message: "Credits Added Successfully" });
+      res.json({
+        success: true,
+        message: `${plan.credits} Credits Added Successfully`,
+      });
     } else {
       res.json({ success: false, message: "Payment Failed" });
     }
