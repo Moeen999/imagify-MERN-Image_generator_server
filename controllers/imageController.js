@@ -23,7 +23,7 @@ export const generateImage = async (req, res) => {
     formData.append("prompt", prompt);
 
     const { data } = await axios.post(
-      "https://clipdrop-api.co/text-to-image/v1",
+      `${process.env.CLIP_DROP_API_URL}/text-to-image/v1`,
       formData,
       {
         headers: {
